@@ -1027,7 +1027,7 @@
                             </svg>
                         </button>
                         <div class="nav-submenu">
-                            <a href="{{route(name: 'committee')}}">Joint Co-operative Conference 2025 Organizers</a>
+                            <a href="{{route(name: 'committee')}}">Joint Co-operative Conference 2026 Organizers</a>
                             <a href="{{route(name: 'thematic')}}">Thematic areas</a>
                             <a href="{{ route(name: 'program') }}">Conference Program</a>
                         </div>
@@ -1047,17 +1047,17 @@
                         </div>
                     </div>
 
-                    <a href="{{ route(name: 'wall') }}">Ushirika Wall of Fame (2024)</a>
+                    <a href="{{ route(name: 'wall') }}">Ushirika Wall of Fame (2026)</a>
 
                     <div class="nav-dropdown">
-                        <button class="nav-parent" type="button" aria-expanded="false">Conference 2024
+                        <button class="nav-parent" type="button" aria-expanded="false">Conference 2026
                             <svg class="chev" viewBox="0 0 24 24">
                                 <path d="M7 10l5 5 5-5H7z" />
                             </svg>
                         </button>
                         <div class="nav-submenu">
-                            <a href="{{route(name: 'speech')}}">2024 Conference Presentations</a>
-                            <a href="{{route(name: 'gallery')}}">2024 Photo gallery</a>
+                            <a href="{{route(name: 'speech')}}">2026 Conference Presentations</a>
+                            <a href="{{route(name: 'gallery')}}">2026 Photo gallery</a>
                         </div>
                     </div>
                 </nav>
@@ -1089,7 +1089,7 @@
                     </svg>
                 </button>
                 <div class="mobile-submenu">
-                    <a href="{{route(name: 'committee')}}">Joint Co-operative Conference 2025 Organizers</a>
+                    <a href="{{route(name: 'committee')}}">Joint Co-operative Conference 2026 Organizers</a>
                     <a href="{{route(name: 'thematic')}}">Thematic areas</a>
                     <a href="{{ route(name: 'program') }}">Conference Program</a>
                 </div>
@@ -1106,16 +1106,16 @@
                     <a href="{{ route('hotels') }}">Hotels</a>
                 </div>
 
-                <a href="{{ route(name: 'wall') }}">Ushirika Wall of Fame (2024)</a>
+                <a href="{{ route(name: 'wall') }}">Ushirika Wall of Fame (2026)</a>
 
-                <button class="mobile-dropdown-btn" type="button">Conference 2024
+                <button class="mobile-dropdown-btn" type="button">Conference 2026
                     <svg class="chevron" viewBox="0 0 24 24">
                         <path d="M7 10l5 5 5-5H7z" />
                     </svg>
                 </button>
                 <div class="mobile-submenu">
-                    <a href="{{route(name: 'speech')}}">2024 Conference Presentations</a>
-                    <a href="{{route(name: 'gallery')}}">2024 Photo gallery</a>
+                    <a href="{{route(name: 'speech')}}">2026 Conference Presentations</a>
+                    <a href="{{route(name: 'gallery')}}">2026 Photo gallery</a>
                 </div>
             </div>
         </nav>
@@ -1145,11 +1145,11 @@
                     <div class="mission-label">The Cooperative University Of Kenya</div>
                     <h1 class="hero-title">Welcome to the<br /><span class="highlight">Joint</span>, <span
                             class="highlight">Co-operative</span> &amp; <span
-                            class="highlight">Conference</span><br />2025
+                            class="highlight">Conference</span><br />2026
                     </h1>
                     <p class="hero-subtitle">The 4th Co-operative Movement Stakeholders' Annual Conference &amp; The 8th
                         CUK
-                        Annual Scientific Conference 2025</p>
+                        Annual Scientific Conference 2026</p>
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="{{ route('tickets.index') }}">Register Now<svg
                                 viewBox="0 0 24 24">

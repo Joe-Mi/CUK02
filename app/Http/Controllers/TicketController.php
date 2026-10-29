@@ -23,8 +23,17 @@ class TicketController extends Controller
         // Ensure we pass an iterable (collection) to the view even when there's
         // no active event to avoid foreach() null errors in the Blade template.
         $ticketTypes = $event?->ticketTypes ?? collect();
+        $ticketsSold = Ticket::whereIn('ticket_type_id', $event->ticketTypes->pluck('id'))->count();
 
-        return view('registration', compact('ticketTypes'));
+        // remaining capacity
+        $remainingCapacity = max(0, $event->capacity - $ticketsSold);
+        $atCapacity = false;
+
+        if($remainingCapacity == 0){
+            $atCapacity = true;
+        }
+
+        return view('registration', compact('ticketTypes', 'atCapacity'));
     }
 
     /**
@@ -35,6 +44,12 @@ class TicketController extends Controller
         $event = Event::where('status', 'active')
             ->with('ticketTypes')
             ->first();
+
+        $ticketsSold = Ticket::whereIn('ticket_type_id', $event->ticketTypes->pluck('id'))->count();
+
+        // remaining capacity
+        $remainingCapacity = max(0, $event->capacity - $ticketsSold);
+        $atCapacity = false;
 
         // Provide an empty collection if no event is active to keep views safe.
         $ticketTypes = $event?->ticketTypes ?? collect();

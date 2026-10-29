@@ -18,7 +18,11 @@
       <div class="price">KES {{$ticketType->price}} (VAT inclusive)</div>
       <p><strong>Price per delegate</strong></p>
       <a href="{{ url('/ticket/create') }}?type={{$ticketType->id}}">
-        <button>Register Now</button>
+        @if($atCapacity)
+          <p>Sold Out</p>
+        @else
+          <button>Register Now</button>
+        @endif
       </a>
     </div>
     @empty
