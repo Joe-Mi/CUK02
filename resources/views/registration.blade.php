@@ -2,13 +2,6 @@
   @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/css/registration.css') }}">
   @endpush
-  <!-- Landing Page -->
-  <!-- <div class="header">
-    <div class="overlay">
-      <h1 class="header-title">2025 Registration</h1>
-      <p class="header-subtitle">Register Today, Unlock Tomorrow’s Opportunities.</p>
-    </div>
-  </div> -->
 
   <!-- Main body -->
   <div class="payment">
@@ -16,7 +9,6 @@
   </div>
   <div class="container">
     @forelse($ticketTypes as $ticketType)
-<<<<<<< HEAD
     <div class="card">
       <h2><i class="fas fa-user-tie"></i>{{$ticketType->type}}</h2>
       <div class="price">KES {{$ticketType->price}} (VAT inclusive)</div>
@@ -29,16 +21,6 @@
         @endif
       </a>
     </div>
-=======
-      <div class="card">
-        <h2><i class="fas fa-user-tie"></i>{{$ticketType->type}}</h2>
-        <div class="price">KES {{$ticketType->price}} (VAT inclusive)</div>
-        <p><strong>Price per delegate</strong></p>
-        <a href="{{ url('/ticket/create') }}?type={{$ticketType->id}}">
-          <button>Register Now</button>
-        </a>
-      </div>
->>>>>>> 44c4c21761251dbd84715c8fded34e35e3f7f9cc
     @empty
       <!-- ticket unavailable Card -->
       <div class="card">
@@ -51,8 +33,8 @@
   </div>
 
   <!-- Payment details -->
-  <div class="payment">
-    <!-- <h1>Payment Details</h1>
+  {{-- <div class="payment">
+    <h1>Payment Details</h1>
 
     <h2>Bank Transfer</h2>
     <div class="details">
@@ -78,9 +60,8 @@
       <span>Participant: <strong>KSH 69,600</strong></span>
       <p>That above fee covers meals, conference materials, conference proceedings publication. (Delegates will cater
         for their travels, accommodation and any other incidentals)</p>
-
-    </div> -->
-  </div>
+    </div>
+  </div> --}}
 
   <!--MAIL HOVERING BUTTON-->
   <a href="mailto:coopconference@cuk.ac.ke" class="floating-button">

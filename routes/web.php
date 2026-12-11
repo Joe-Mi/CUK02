@@ -15,6 +15,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('events', eventController::class);
     Route::get('attendance/tag/{ticket}', [AttendanceController::class, 'tag'])->name('attendance.tag');
     Route::resource('attendance', AttendanceController::class);
+    Route::post('attendance/check', [ AttendanceController::class, 'check'])->name('attendance.check');
     Route::get('/statistics', [StatisticsController::class, 'show'])->name('statistics');
 });
 

@@ -1,0 +1,994 @@
+    /* Scope all hero styles inside .heropg to avoid affecting the rest of the site */
+    .heropg {
+        --brand: #d28a00;
+        --dark: #0b0b0b;
+        --white: #ffffff;
+        --muted: rgba(255, 255, 255, 0.75);
+        --glass: rgba(0, 0, 0, 0.45);
+        --glass2: rgba(0, 0, 0, 0.65);
+        --shadow: 0 18px 60px rgba(0, 0, 0, .35);
+        --radius: 18px;
+        color: var(--white);
+        overflow-x: hidden;
+    }
+
+    .heropg * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    /* NAV DROPDOWNS */
+    .heropg .nav-dropdown {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+    .heropg .nav-parent {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: transparent !important;
+        border: none !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        font-size: 14px !important;
+        text-transform: uppercase !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+    }
+
+    .heropg .nav-parent:hover {
+        color: var(--brand) !important;
+    }
+
+    .heropg .nav-parent .chev {
+        width: 16px !important;
+        height: 16px !important;
+        fill: currentColor !important;
+        opacity: .9 !important;
+        transition: 200ms ease !important;
+    }
+
+    .heropg .nav-submenu {
+        position: absolute !important;
+        top: calc(100% + 14px) !important;
+        left: 0 !important;
+        right: auto !important;
+        min-width: 180px !important;
+        background: rgba(0, 0, 0, 0.85) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 14px !important;
+        padding: 8px !important;
+        backdrop-filter: blur(10px) !important;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, .35) !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transform: translateY(8px) !important;
+        transition: opacity 220ms ease, transform 220ms ease, visibility 0s linear 220ms !important;
+    }
+
+    .heropg .nav-dropdown.open .nav-submenu {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: translateY(0) !important;
+        transition: opacity 220ms ease, transform 220ms ease, visibility 0s linear 0s !important;
+    }
+
+    .heropg .nav-dropdown.open .chev {
+        transform: rotate(180deg) !important;
+    }
+
+    .heropg .nav-submenu a {
+        display: block !important;
+        padding: 10px 12px !important;
+        border-radius: 12px !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+        text-decoration: none !important;
+        font-weight: 800 !important;
+        font-size: 13px !important;
+        text-transform: uppercase !important;
+        letter-spacing: .3px !important;
+        transition: 180ms ease !important;
+        background: transparent !important;
+        border: none !important;
+    }
+
+    .heropg .nav-submenu a:hover {
+        background: rgba(255, 255, 255, 0.06) !important;
+        color: var(--brand) !important;
+    }
+
+    /* MOBILE */
+    .heropg .mobile-dropbtn {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: .3px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+
+    .heropg .mobile-dropbtn:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--brand);
+    }
+
+    .heropg .mobile-dropmenu {
+        display: none;
+        padding: 6px 6px 10px 6px;
+    }
+
+    .heropg .mobile-dropmenu a {
+        display: block;
+        padding: 10px 14px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 700;
+    }
+
+    .heropg .mobile-dropmenu a:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--brand);
+    }
+
+    .heropg .mobile-dropdown.active .mobile-dropmenu {
+        display: block;
+    }
+
+    /* HERO */
+    .heropg .hero {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .heropg .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.03);
+        transition: opacity 800ms ease, transform 1200ms ease;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .heropg .hero-slide.active {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .heropg .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.05) 20%, rgba(0, 0, 0, 0.15) 100%), radial-gradient(circle at 2% 3%, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.15));
+        z-index: 1;
+    }
+
+    /* TOPBAR */
+    .heropg .topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 5;
+        padding: 18px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .heropg .topbar-inner {
+        width: min(1250px, 100%);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .heropg .nav-links {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 26px !important;
+        padding: 10px 18px !important;
+        border-radius: 999px !important;
+        background: rgba(0, 0, 0, 0.28) !important;
+        backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .heropg .nav-links a {
+        color: rgba(255, 255, 255, 0.92) !important;
+        text-decoration: none !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.5px !important;
+        font-size: 14px !important;
+        text-transform: uppercase !important;
+        transition: 200ms ease !important;
+        position: relative !important;
+    }
+
+    .heropg .nav-links a:hover {
+        color: var(--brand) !important;
+    }
+
+    .heropg .nav-links a::after {
+        content: "" !important;
+        position: absolute !important;
+        left: 0 !important;
+        bottom: -8px !important;
+        width: 0% !important;
+        height: 2px !important;
+        background: var(--brand) !important;
+        transition: 250ms ease !important;
+    }
+
+    .heropg .nav-links a:hover::after {
+        width: 100% !important;
+    }
+
+    .heropg .icon-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+        transition: 200ms ease;
+    }
+
+    .heropg .icon-btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+    .heropg .menu-btn {
+        display: none;
+    }
+
+    .heropg .mobile-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 320px;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.98);
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        z-index: 10;
+        overflow-y: auto;
+        transform: translateX(100%);
+        transition: transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .heropg .mobile-nav.active {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .heropg .mobile-nav-header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 16px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        flex-shrink: 0;
+    }
+
+    .heropg .mobile-nav-close {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.92);
+        transition: all 150ms ease;
+    }
+
+    .heropg .mobile-nav-close:hover {
+        color: var(--brand);
+        transform: rotate(90deg);
+    }
+
+    .heropg .mobile-nav-close svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+    }
+
+    .heropg .mobile-nav-content {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .heropg .mobile-nav a {
+        display: block;
+        padding: 12px 18px;
+        color: rgba(255, 255, 255, 0.92);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        border-radius: 0;
+        transition: all 150ms ease;
+        border-left: 3px solid transparent;
+    }
+
+    .heropg .mobile-nav a:hover,
+    .heropg .mobile-nav a:active {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--brand);
+        border-left-color: var(--brand);
+        padding-left: 15px;
+    }
+
+    .heropg .mobile-dropdown-btn {
+        width: 100%;
+        background: transparent;
+        border: none;
+        padding: 12px 18px;
+        color: rgba(255, 255, 255, 0.92);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        border-radius: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 150ms ease;
+        -webkit-user-select: none;
+        user-select: none;
+        border-left: 3px solid transparent;
+    }
+
+    .heropg .mobile-dropdown-btn:hover,
+    .heropg .mobile-dropdown-btn:active,
+    .heropg .mobile-dropdown-btn.open {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--brand);
+        border-left-color: var(--brand);
+        padding-left: 15px;
+    }
+
+    .heropg .mobile-dropdown-btn .chevron {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        flex-shrink: 0;
+        margin-left: 8px;
+    }
+
+    .heropg .mobile-dropdown-btn.open .chevron {
+        transform: rotate(180deg);
+    }
+
+    .heropg .mobile-submenu {
+        display: none;
+        padding: 6px 0 8px 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(255, 255, 255, 0.04);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .heropg .mobile-dropdown-btn.open+.mobile-submenu {
+        display: flex !important;
+        max-height: 500px;
+    }
+
+    .heropg .mobile-submenu a {
+        display: block;
+        font-size: 12px;
+        opacity: 0.85;
+        padding: 10px 18px 10px 32px;
+        transition: all 150ms ease;
+        border-radius: 0;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        border-left: 2px solid transparent;
+    }
+
+    .heropg .mobile-submenu a:hover,
+    .heropg .mobile-submenu a:active {
+        opacity: 1;
+        color: var(--brand);
+        background: rgba(255, 255, 255, 0.04);
+        border-left-color: var(--brand);
+    }
+
+    .heropg .left-logos {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-left: 6px;
+    }
+
+    .heropg .logo-card img {
+        width: 96px;
+        height: 96px;
+        object-fit: contain;
+    }
+
+    .heropg .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    .heropg .logo-text strong {
+        font-size: 12px;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        opacity: 0.92;
+    }
+
+    .heropg .right-badge {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .heropg .psc-badge {
+        width: 70px;
+        height: 70px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        display: grid;
+        place-items: center;
+    }
+
+    .heropg .hero-content {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 180px 28px 70px;
+    }
+
+    .heropg .hero-inner {
+        width: min(1250px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .heropg .mission {
+        max-width: 820px;
+        animation: rise 900ms ease both;
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .heropg .mission-label {
+        display: inline-block;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 18px;
+        margin-bottom: 12px;
+        position: relative;
+        padding-bottom: 12px;
+    }
+
+    .heropg .mission-label::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 450px;
+        height: 4px;
+        background: var(--brand);
+        border-radius: 999px;
+    }
+
+    .heropg .hero-title {
+        font-size: clamp(40px, 4.2vw, 72px);
+        line-height: 1.02;
+        font-weight: 900;
+        letter-spacing: -0.8px;
+        margin-bottom: 14px;
+        text-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .heropg .highlight {
+        color: var(--brand);
+        font-weight: 900;
+    }
+
+    .heropg .hero-subtitle {
+        font-size: 20px;
+        color: var(--muted);
+        max-width: 720px;
+        line-height: 1.35;
+        margin-top: 10px;
+        margin-bottom: 22px;
+    }
+
+    .heropg .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+
+    .heropg .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: clamp(10px, 2vw, 14px) clamp(14px, 3vw, 20px);
+        border-radius: 999px;
+        font-weight: 800;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: 220ms ease;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        font-size: clamp(11px, 2vw, 14px);
+    }
+
+    .heropg .btn svg {
+        width: clamp(16px, 2.5vw, 20px);
+        height: clamp(16px, 2.5vw, 20px);
+        flex-shrink: 0;
+    }
+
+    .heropg .btn-primary {
+        background: var(--brand);
+        color: #111;
+        box-shadow: 0 18px 45px rgba(210, 138, 0, .25);
+    }
+
+    .heropg .btn-dark {
+        background: rgba(0, 0, 0, 0.75);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .heropg .hero-side {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding-right: 70px;
+    }
+
+    .heropg .side-card {
+        width: min(430px, 100%);
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius);
+        padding: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+        animation: rise 1100ms ease both;
+        animation-delay: 120ms;
+    }
+
+    .heropg .social-float {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-30%);
+        z-index: 6;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 10px;
+        backdrop-filter: blur(10px);
+    }
+
+    .heropg .social-float a {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: 200ms ease;
+        text-decoration: none;
+    }
+
+    .heropg .carousel-controls {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 18px;
+        z-index: 7;
+        width: min(1250px, 100%);
+        padding: 0 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .heropg .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        cursor: pointer;
+        transition: 200ms ease;
+    }
+
+    .heropg .dot.active {
+        width: 26px;
+        background: var(--brand);
+        border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .heropg .arrows {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .heropg .arrow-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: 200ms ease;
+    }
+
+    .heropg .arrow-btn:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.25);
+        background: rgba(0, 0, 0, 0.75);
+    }
+
+    .heropg .arrow-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: #fff;
+    }
+
+    .heropg .dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .heropg .social-float svg {
+        fill: #fff;
+    }
+
+    .heropg .icon-btn svg {
+        fill: #fff;
+        opacity: .92;
+    }
+
+    @media (max-width:980px) {
+        .heropg .hero-inner {
+            grid-template-columns: 1fr;
+            padding: 0;
+        }
+
+        .heropg .topbar-inner {
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .heropg .btn {
+            padding: 12px 16px;
+            font-size: 12px;
+        }
+
+        .heropg .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .heropg .left-logos {
+            justify-content: flex-start;
+        }
+
+        .heropg .nav-right {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .heropg .social-float {
+            display: none;
+        }
+
+        .heropg .nav-links {
+            display: none !important;
+        }
+
+        .heropg .menu-btn {
+            display: grid;
+        }
+
+        .heropg .hero-content {
+            padding-top: 100px;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .heropg .hero-side {
+            display: none;
+        }
+
+        .heropg .mission-label::after {
+            width: 100%;
+        }
+
+        .heropg .topbar {
+            padding: 14px 18px;
+        }
+
+        .heropg .carousel-controls {
+            padding: 0 18px;
+            bottom: 12px;
+        }
+
+        .heropg .side-card {
+            display: none;
+        }
+    }
+
+    @media (max-width:640px) {
+        .heropg .hero-content {
+            padding-top: 85px;
+            padding-bottom: 50px;
+        }
+
+        .heropg .hero-title {
+            font-size: clamp(28px, 6vw, 48px);
+            margin-bottom: 10px;
+        }
+
+        .heropg .hero-subtitle {
+            font-size: 16px;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .heropg .mission-label {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .heropg .hero-actions {
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .heropg .btn {
+            padding: 11px 14px;
+            font-size: 11px;
+            min-width: fit-content;
+        }
+
+        .heropg .carousel-controls {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .heropg .dots {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .heropg .arrows {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .heropg .topbar {
+            padding: 12px 14px;
+        }
+
+        .heropg .left-logos {
+            gap: 8px;
+            padding-left: 0;
+        }
+
+        .heropg .logo-card img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .heropg .logo-text strong {
+            font-size: 10px;
+        }
+
+        .heropg .psc-badge {
+            width: 60px;
+            height: 60px;
+        }
+    }
+
+    @media (max-width:480px) {
+        .heropg .hero-content {
+            padding-top: 75px;
+            padding-bottom: 40px;
+        }
+
+        .heropg .topbar {
+            padding: 10px 12px;
+        }
+
+        .heropg .logo-card img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .heropg .btn {
+            padding: 10px 12px;
+            font-size: 10px;
+            gap: 4px;
+        }
+
+        .heropg .btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .heropg .hero-title {
+            font-size: clamp(24px, 5vw, 32px);
+        }
+
+        .heropg .hero-subtitle {
+            font-size: 14px;
+        }
+
+        .heropg .mission-label {
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .heropg .carousel-controls {
+            padding: 0 12px;
+            bottom: 8px;
+        }
+
+        .heropg .arrow-btn {
+            width: 36px;
+            height: 36px;
+        }
+
+        .heropg .arrow-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .heropg .dot {
+            width: 8px;
+            height: 8px;
+        }
+
+        .heropg .dot.active {
+            width: 20px;
+        }
+
+        .heropg .psc-badge {
+            width: 50px;
+            height: 50px;
+            top: 12px;
+            right: 12px;
+        }
+
+        .heropg .right-badge {
+            top: 12px;
+            right: 12px;
+        }
+
+        .heropg .mobile-nav-content {
+            padding: 0;
+        }
+
+        .heropg .mobile-dropdown-btn,
+        .heropg .mobile-nav a {
+            padding: 12px 16px;
+            font-size: 13px;
+        }
+
+        .heropg .mobile-submenu {
+            padding: 8px 0;
+        }
+
+        .heropg .mobile-submenu a {
+            font-size: 12px;
+            padding: 10px 16px 10px 32px;
+        }
+
+        .heropg .mobile-nav {
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width:380px) {
+        .heropg .hero-content {
+            padding-top: 65px;
+        }
+
+        .heropg .hero-title {
+            font-size: clamp(20px, 5.5vw, 28px);
+            line-height: 1.1;
+        }
+
+        .heropg .hero-subtitle {
+            font-size: 13px;
+        }
+
+        .heropg .hero-actions {
+            flex-direction: column;
+        }
+
+        .heropg .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 11px 12px;
+        }
+    }

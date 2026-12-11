@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\EventSchedule;
+use App\Models\Ticket;
 use App\Models\Event;
 use App\Models\ScheduleAttendance;
 use Illuminate\Http\Request;
@@ -72,10 +73,40 @@ class AttendanceController extends Controller
     /**
      * Display the event tag (badge) for a specific ticket.
      */
-    public function tag(\App\Models\Ticket $ticket)
+    public function tag(Ticket $ticket)
     {
         $ticket->load(['customer', 'ticketType', 'ticketType.event']);
         return view('admin.register.tag', compact('ticket'));
+    }
+
+    public function check(Request $request, Ticket $ticket) 
+    { 
+        $request->validate([
+            'ticket_id' => 'required'
+        ]);
+
+        $ticket = Ticket::where('ticket_id', $request->ticket_id)
+            ->first();
+    
+        // 1. Check if the ticket exists
+        if (!$ticket || !$ticket->exists) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Ticket not found or invalid.'
+            ], 404);
+        }
+
+        // 2. Check if the ticket has already been scanned to prevent reuse
+        if ($ticket->status === 'scanned') {
+            return response()->json([
+                'success' => false,
+                'message' => 'This ticket has already been scanned.'
+            ], 400);
+        }
+
+        // 3. Mark the ticket as scanned and save it
+        $ticket->status = 'scanned';
+        $ticket->save();
     }
 
     /**

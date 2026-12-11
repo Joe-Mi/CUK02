@@ -137,3 +137,74 @@ function handleScroll() {
 if (document.querySelector('.counters')) {
     window.addEventListener('scroll', handleScroll);
 }
+
+//Admin Qr-code functionality (moblie and desktop).
+
+function scanTicket() {
+   const html5QrCode = new Html5Qrcode("qr-reader");
+    const cameraSelect = document.getElementById("camera-select");
+    const startBtn = document.getElementById("start-btn");
+    const stopBtn = document.getElementById("stop-btn");
+    const resultDiv = document.getElementById("result");
+
+    const config = { 
+        fps: 10, 
+        qrbox: { width: 250, height: 250 } 
+    };
+
+    // 1. Fetch available cameras when the page loads
+    Html5Qrcode.getCameras().then(cameras => {
+        cameraSelect.innerHTML = ""; // Clear loader text
+        
+        if (cameras && cameras.length > 0) {
+            cameras.forEach((camera, index) => {
+                const option = document.createElement("option");
+                option.value = camera.id;
+                
+                // Attempt to auto-select the back/rear camera based on label keywords
+                const label = camera.label.toLowerCase();
+                if (label.includes("back") || label.includes("environment") || label.includes("rear")) {
+                    option.selected = true;
+                }
+                
+                option.text = camera.label || `Camera ${index + 1}`;
+                cameraSelect.appendChild(option);
+            });
+        } else {
+            cameraSelect.innerHTML = "<option>No cameras found</option>";
+        }
+    }).catch(err => {
+        console.error("Error getting cameras", err);
+        cameraSelect.innerHTML = "<option>Permission denied or no camera</option>";
+    });
+
+    // 2. Start the scanner using the user's selected camera ID
+    startBtn.addEventListener("click", () => {
+        const selectedCameraId = cameraSelect.value;
+        if (!selectedCameraId) return alert("Please select a camera first.");
+
+        html5QrCode.start(
+            selectedCameraId, // Directly targets the precise camera selected by the user
+            config,
+            (decodedText, decodedResult) => {
+                resultDiv.innerText = `Scanned Output: ${decodedText}`;
+            },
+            (errorMessage) => { /* Silent frame failures */ }
+        ).then(() => {
+            startBtn.style.display = "none";
+            stopBtn.style.display = "inline-block";
+        }).catch(err => {
+            console.error("Failed to start camera:", err);
+            alert("Could not start camera. Make sure you are using HTTPS.");
+        });
+    });
+
+    // 3. Stop scanning execution
+    stopBtn.addEventListener("click", () => {
+        html5QrCode.stop().then(() => {
+            startBtn.style.display = "inline-block";
+            stopBtn.style.display = "none";
+            resultDiv.innerText = "";
+        }).catch(err => console.error("Failed to stop scanner:", err));
+    });
+}
