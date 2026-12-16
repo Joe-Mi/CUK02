@@ -21,4 +21,9 @@ class Customer extends Model
     {
         return $this->hasMany(Ticket::class);
     }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
 }

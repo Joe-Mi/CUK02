@@ -29,6 +29,11 @@ class Ticket extends Model
         return $this->belongsTo(TicketType::class, 'ticket_type_id');
     }
 
+    public function payment()
+    {
+        return $this->hasOne(Payment::class);
+    }
+
     public function scheduleAttendances()
     {
         return $this->hasMany(ScheduleAttendance::class);

@@ -7,10 +7,12 @@ use App\Http\Controllers\eventController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\AttendanceController;
 
+// Admin Login/Log-out routes and Authentaication.
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'authenticate'])->name('authenticate');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Admin middleware, controlling auth and navigation.
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('events', eventController::class);
     Route::get('attendance/tag/{ticket}', [AttendanceController::class, 'tag'])->name('attendance.tag');
@@ -19,6 +21,8 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/statistics', [StatisticsController::class, 'show'])->name('statistics');
 });
 
+
+//Naviagetion routes.
 Route::get('/', [eventController::class, 'publicIndex'])->name('home');
 
 Route::get('/committee', function () {
@@ -49,12 +53,6 @@ Route::get('/wall', function () {
     return view('wall');
 })->name('wall');
 
-Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
-Route::get('/ticket/create', [TicketController::class, 'create'])->name('tickets.create');
-Route::post('/ticket/store', [TicketController::class, 'store'])->name('tickets.store');
-Route::get('/ticket/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
-
-// Assuming welcome is the 2026 conference page as referenced by cuk9/index.php
 Route::get('/conference2026', function () {
     return view('welcome');
 })->name('conference2026');
@@ -66,3 +64,13 @@ Route::get('/speech', function () {
 Route::get('/gallery', function () {
     return view('gallery');
 })->name('gallery');
+
+
+//Critical Ticket and Payment routes:
+Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+Route::get('/ticket/create', [TicketController::class, 'create'])->name('tickets.create');
+Route::post('/ticket/store', [TicketController::class, 'store'])->name('tickets.store');
+Route::get('/ticket/payment-status/{checkoutRequestId}', [TicketController::class, 'paymentStatus']);
+Route::post('/ticket/payment/callback', [TicketController::class, 'callback'])->name('tickets.callback');
+Route::get('/ticket/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+

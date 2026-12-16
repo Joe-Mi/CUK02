@@ -20,6 +20,11 @@ class TicketType extends Model
         return $this->belongsTo(Event::class);
     }
 
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
     public function tickets()
     {
         return $this->hasMany(Ticket::class);

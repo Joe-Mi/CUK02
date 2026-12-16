@@ -136,6 +136,7 @@
                                 <h3>Un-available</h3>
                                 <div class="ticket-price">KES 0</div>
                             </div>
+                        </label>
                     @endif
                 </div>
                 <div class="btn-group space-between">
@@ -189,48 +190,48 @@
                 </div>
             </div>
 
-            <!-- Phase 4: Payment Details -->
+            <!-- Phase 4: M-Pesa Payment + Ticket -->
             <div class="form-phase" id="phase4">
-                <h2><i class="fas fa-credit-card"></i> Payment Details</h2>
 
-                <div class="payment-instructions">
-                    <div class="payment-method">
-                        <h3><i class="fas fa-mobile-alt"></i> M-PESA</h3>
-                        <p><strong>Paybill:</strong> 400200</p>
-                        <p><strong>Account:</strong> 01129062663601</p>
-                    </div>
-                    <div class="payment-method">
-                        <h3><i class="fas fa-university"></i> Bank Transfer</h3>
-                        <p><strong>Bank:</strong> The Co-operative Bank of Kenya (Karen)</p>
-                        <p><strong>Acct No:</strong> 01129062663601</p>
-                    </div>
-                </div>
+                {{-- State: ready --}}
+                <div class="pay-state" id="state-ready">
+                    <h2><i class="fas fa-mobile-alt"></i> Pay with M-PESA</h2>
+                    <p>An M-PESA prompt will be sent to <strong id="pay-phone"></strong>.</p>
+                    <p>Amount: <strong id="pay-amount"></strong></p>
 
-                <div class="form-group mt-input">
-                    <label for="payment_reference">Payment Reference / M-PESA Code <span
-                            class="required">*</span></label>
-                    <input type="text" id="payment_reference" name="payment_reference" required
-                        placeholder="e.g. QKT5ABCDEF">
-                </div>
-
-                <div class="form-group mt-input">
-                    <label for="payment_proof">Upload Proof of Payment (Optional)</label>
-                    <div class="file-upload">
-                        <input type="file" id="payment_proof" name="payment_proof" accept="image/*,.pdf"
-                            class="file-input">
-                        <div class="file-upload-box">
-                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
-                            <p>Click or drag file here to upload</p>
-                            <span class="file-name" id="file-name-display"></span>
-                        </div>
+                    <div class="btn-group space-between">
+                        <button type="button" class="btn btn-prev" onclick="prevPhase(4)">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="btn btn-submit" id="pay-btn">
+                            <i class="fas fa-paper-plane"></i> Send M-PESA Prompt
+                        </button>
                     </div>
                 </div>
 
-                <div class="btn-group space-between">
-                    <button type="button" class="btn btn-prev" onclick="prevPhase(4)"><i class="fas fa-arrow-left"></i>
-                        Previous</button>
-                    <button type="submit" class="btn btn-submit"><i class="fas fa-check-circle"></i> Complete
-                        Registration</button>
+                {{-- State: waiting --}}
+                <div class="pay-state" id="state-waiting" style="display:none; text-align:center;">
+                    <div class="spinner"></div>
+                    <h2>Waiting for payment…</h2>
+                    <p>Check your phone and enter your M-PESA PIN.<br>Please don't close or refresh this page.</p>
+                </div>
+
+                {{-- State: failed --}}
+                <div class="pay-state" id="state-failed" style="display:none; text-align:center;">
+                    <h2><i class="fas fa-times-circle"></i> Payment not completed</h2>
+                    <p id="failed-message"></p>
+                    <button type="button" class="btn btn-submit" id="retry-btn">Try again</button>
+                </div>
+
+                {{-- State: success --}}
+                <div class="pay-state" id="state-success" style="display:none;">
+                    <h2><i class="fas fa-check-circle"></i> Payment received. Here's your ticket!</h2>
+                    <iframe id="ticket-frame" style="width:100%; height:600px; border:0;"></iframe>
+                    <div class="btn-group right">
+                        <a class="btn btn-submit" id="download-link" href="#">
+                            <i class="fas fa-download"></i> Download PDF
+                        </a>
+                    </div>
                 </div>
             </div>
         </form>
@@ -238,6 +239,10 @@
 
 
     <script>
+        const STATUS_URL = "{{ url('/ticket/payment-status') }}";
+        const form = document.getElementById('multi-stage-form');
+        let pollTimer = null;
+
         function validatePhase(phaseNum) {
             const phase = document.getElementById('phase' + phaseNum);
             const inputs = phase.querySelectorAll('input[required], select[required], textarea[required]');
@@ -276,21 +281,19 @@
             });
         });
 
-        // Phone number formatting
+        // ---------- Phone number handling ----------
+        // Returns digits only, e.g. "254700000000"
+        function buildPhone() {
+            const code = document.getElementById('country_code').value.replace(/\D/g, '');
+            let local = document.getElementById('local_number').value.replace(/\D/g, '');
+            if (local.startsWith(code)) local = local.slice(code.length); // user typed 2547...
+            local = local.replace(/^0+/, '');                              // strip leading 0
+            return code + local;
+        }
+
         function updateHiddenNumber() {
-            const countryCode = document.getElementById('country_code');
-            const localNumberInput = document.getElementById('local_number');
             const hiddenNumber = document.getElementById('number');
-            
-            if (countryCode && localNumberInput && hiddenNumber) {
-                let localNumber = localNumberInput.value.trim();
-                // Remove leading zero if present
-                if (localNumber.startsWith('0')) {
-                    localNumber = localNumber.substring(1);
-                    localNumberInput.value = localNumber;
-                }
-                hiddenNumber.value = countryCode.value + localNumber;
-            }
+            if (hiddenNumber) hiddenNumber.value = buildPhone();
         }
 
         const localNumberInput = document.getElementById('local_number');
@@ -299,6 +302,7 @@
             document.getElementById('country_code').addEventListener('change', updateHiddenNumber);
         }
 
+        // ---------- Phase navigation ----------
         function nextPhase(currentPhase) {
             if (currentPhase === 1) {
                 updateHiddenNumber();
@@ -310,7 +314,7 @@
                 document.getElementById('review-name').textContent = document.getElementById('name').value;
                 document.getElementById('review-surname').textContent = document.getElementById('surname').value;
                 document.getElementById('review-email').textContent = document.getElementById('email').value;
-                document.getElementById('review-number').textContent = document.getElementById('number').value;
+                document.getElementById('review-number').textContent = '+' + buildPhone();
                 document.getElementById('review-country').textContent = document.getElementById('country').value;
                 document.getElementById('review-address').textContent = document.getElementById('address').value || 'Not provided';
 
@@ -329,9 +333,16 @@
             const next = currentPhase + 1;
             document.getElementById('phase' + next).classList.add('active');
             document.getElementById('step' + next + '-indicator').classList.add('active');
+
+            // Entering the payment phase
+            if (next === 4) {
+                preparePaymentPhase();
+            }
         }
 
         function prevPhase(currentPhase) {
+            clearInterval(pollTimer);
+
             document.getElementById('phase' + currentPhase).classList.remove('active');
             document.getElementById('step' + currentPhase + '-indicator').classList.remove('active');
 
@@ -341,75 +352,119 @@
             document.getElementById('step' + prev + '-indicator').classList.add('active');
         }
 
-        // Handle Form Submit via AJAX to only update part of DOM
-        document.getElementById('multi-stage-form').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const form = this;
-            const submitBtn = form.querySelector('.btn-submit');
-            const originalBtnHtml = submitBtn.innerHTML;
+        // ---------- M-Pesa payment (phase 4) ----------
+        function showState(name, message = '') {
+            document.querySelectorAll('#phase4 .pay-state').forEach(el => el.style.display = 'none');
+            document.getElementById('state-' + name).style.display = 'block';
+            if (name === 'failed') {
+                document.getElementById('failed-message').textContent = message;
+            }
+        }
 
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        function preparePaymentPhase() {
+            updateHiddenNumber();
+            document.getElementById('pay-phone').textContent = '+' + buildPhone();
+
+            const selected = document.querySelector('input[name="ticket_type_id"]:checked');
+            if (selected) {
+                document.getElementById('pay-amount').textContent =
+                    selected.closest('.ticket-option').querySelector('.ticket-price').textContent;
+            }
+
+            const payBtn = document.getElementById('pay-btn');
+            payBtn.disabled = false;
+            showState('ready');
+        }
+
+        function showTicket(data) {
+            document.getElementById('ticket-frame').src = data.ticket_url;
+            document.getElementById('download-link').href = data.download_url;
+            document.getElementById('step4-indicator').classList.add('completed');
+            showState('success');
+        }
+
+        function pollStatus(checkoutRequestId) {
+            const startedAt = Date.now();
+            let inFlight = false;
+            clearInterval(pollTimer);
+
+            pollTimer = setInterval(async () => {
+                if (inFlight) return;
+                inFlight = true;
+
+                try {
+                    const res = await fetch(`${STATUS_URL}/${checkoutRequestId}`, {
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    const data = await res.json();
+
+                    if (data.status === 'paid' && data.ticket_url) {
+                        clearInterval(pollTimer);
+                        showTicket(data);
+                        return;
+                    }
+                    if (data.status === 'failed') {
+                        clearInterval(pollTimer);
+                        showState('failed', data.message || 'The payment was cancelled or failed.');
+                        return;
+                    }
+                } catch (e) {
+                    // network blip: keep polling
+                } finally {
+                    inFlight = false;
+                }
+
+                if (Date.now() - startedAt > 120000) { // 2 min timeout
+                    clearInterval(pollTimer);
+                    showState('failed', 'We did not receive a payment confirmation. If money was deducted, please contact support with your M-PESA message.');
+                }
+            }, 3000);
+        }
+
+        async function startPayment() {
+            const payBtn = document.getElementById('pay-btn');
+            payBtn.disabled = true;
+            updateHiddenNumber();
+            showState('waiting');
 
             try {
-                const formData = new FormData(form);
-                const response = await fetch(form.action, {
+                const res = await fetch(form.action, {
                     method: 'POST',
-                    body: formData,
+                    body: new FormData(form), // includes the @csrf token
                     headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'text/html, application/xhtml+xml, application/json'
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
                     }
                 });
 
-                if (response.ok) {
-                    const htmlText = await response.text();
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(htmlText, 'text/html');
-                    const newTicketSection = doc.getElementById('ticket-result-section');
+                let data = {};
+                try { data = await res.json(); } catch (_) { /* non-JSON response */ }
 
-                    if (newTicketSection && newTicketSection.innerHTML.trim() !== '') {
-                        document.querySelector('.form-container').style.display = 'none';
-                        const targetSection = document.getElementById('ticket-result-section');
-                        targetSection.innerHTML = newTicketSection.innerHTML;
-                        targetSection.scrollIntoView({
-                            behavior: 'smooth'
-                        });
-                    }
-                } else if (response.status === 422) {
-                    const errorData = await response.json();
-                    let errorMsg = 'Validation failed:\n';
-                    for (const field in errorData.errors) {
-                        errorMsg += `- ${errorData.errors[field].join(', ')}\n`;
-                    }
-                    alert(errorMsg);
-                } else {
-                    alert('Submission failed. Server responded with an error (Status: ' + response.status + ').');
+                if (res.status === 422 && data.errors) {
+                    const msgs = Object.values(data.errors).flat().join(' ');
+                    throw new Error('Please check your details: ' + msgs);
                 }
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Could not start the payment.');
+                }
+
+                pollStatus(data.checkout_request_id);
+
             } catch (err) {
                 console.error(err);
-                alert('A network error occurred.');
+                showState('failed', err.message || 'A network error occurred.');
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
+                payBtn.disabled = false;
             }
-        });
-
-        // Handle file upload display
-        const fileInput = document.getElementById('payment_proof');
-        const fileNameDisplay = document.getElementById('file-name-display');
-        const fileUploadBox = document.querySelector('.file-upload-box');
-
-        if (fileInput) {
-            fileInput.addEventListener('change', function () {
-                if (this.files && this.files[0]) {
-                    fileNameDisplay.textContent = this.files[0].name;
-                    fileUploadBox.classList.add('has-file');
-                } else {
-                    fileNameDisplay.textContent = '';
-                    fileUploadBox.classList.remove('has-file');
-                }
-            });
         }
+
+        document.getElementById('pay-btn').addEventListener('click', startPayment);
+        document.getElementById('retry-btn').addEventListener('click', preparePaymentPhase);
+
+        // The form is submitted via fetch (startPayment), so block the native submit
+        // (e.g. pressing Enter inside an input).
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+        });
     </script>
 </x-layout>
