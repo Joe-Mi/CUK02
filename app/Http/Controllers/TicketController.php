@@ -158,10 +158,10 @@ class TicketController extends Controller
                 'BusinessShortCode' => config('services.mpesa.shortcode'),
                 'Timestamp' => $timestamp,
                 'Amount' => '1',
-                'PartyA' => '254115086568',
+                'PartyA' => $phoneNumber,
                 'PartyB' => config('services.mpesa.shortcode'),
                 'TransactionType' => 'CustomerPayBillOnline',
-                'PhoneNumber' => '254115086568',
+                'PhoneNumber' => $phoneNumber,
                 'AccountReference' => 'Ticket Purchase',
                 'TransactionDesc' => 'Event Ticket Purchase',
                 'CallBackURL' => config('services.mpesa.callback_url')

@@ -1,59 +1,157 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CUK Events Web App
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The CUK Events Web App is a Laravel application for managing an event, publishing event information, selling tickets, processing M-Pesa STK Push payments, generating ticket PDFs, and recording attendance.
 
-## About Laravel
+Public users can view event details and available ticket types, register and pay for a ticket, receive a QR-code ticket, and check payment status. Administrators can manage events, schedules, ticket types, attendance, and ticket sales statistics.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Technology Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.2 or later
+- Laravel 12
+- Composer
+- Node.js and npm
+- Vite 7
+- Tailwind CSS 4
+- A database supported by Laravel (the project can use SQLite or MySQL)
+- M-Pesa Daraja API sandbox
+- ngrok
+- DomPDF for ticket PDF generation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### PHP Dependencies
 
-## Learning Laravel
+The main dependencies declared in `composer.json` are:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- `laravel/framework` 12
+- `laravel/tinker`
+- `barryvdh/laravel-dompdf`
+- Pest for tests
+- Laravel Pint for formatting
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Install them with:
 
-## Laravel Sponsors
+```powershell
+composer install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Frontend Dependencies
 
-### Premium Partners
+The frontend is built with Vite and Tailwind CSS. Install dependencies with:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```powershell
+npm install
+```
 
-## Contributing
+The project also uses browser libraries such as Axios and `html5-qrcode` for API requests and ticket scanning.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Configuration
 
-## Code of Conduct
+1. Copy the environment template:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-## Security Vulnerabilities
+2. Generate the Laravel application key:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```powershell
+   php artisan key:generate
+   ```
 
-## License
+3. Configure the database in `.env`, then migrate the database:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```powershell
+   php artisan migrate
+   ```
+
+4. Add the following M-Pesa sandbox values to `.env`:
+
+   ```env
+   CONSUMER_KEY=
+   CONSUMER_SECRET=
+   SHORTCODE=
+   PASSKEY=
+   CALLBACK_URL=
+   ```
+
+   `CALLBACK_URL` must be a publicly accessible HTTPS URL for the `/ticket/payment/callback` endpoint.
+
+## Running the Project
+
+Start the Laravel server on port `8000`:
+
+```powershell
+php artisan serve --port=8000
+```
+
+Start the Vite development server in another terminal:
+
+```powershell
+npm run dev 
+```
+
+Start ngrok on port `8000`:
+
+```powershell
+ngrok http 8000
+```
+
+Use the HTTPS forwarding URL generated by ngrok as `CALLBACK_URL`, for example:
+
+```env
+CALLBACK_URL=https://example.ngrok-free.app/ticket/payment/callback
+```
+
+Keep the Laravel server, ngrok, and Vite running while testing M-Pesa payments.
+
+## Main Functions
+
+### Public Event Pages
+
+- Display the active event on the home page.
+- Display committee, thematic area, programme, sponsorship, visa, hotel, conference, speech, gallery, and wall pages.
+
+### Event Management
+
+- Create, view, edit, and delete events.
+- Manage key dates and event status.
+- Manage event schedules, speakers, locations, and time slots.
+- Manage ticket types and prices.
+
+### Ticket and Registration Functions
+
+- Display registration information and available ticket types.
+- Validate customer details and calculate ticket capacity.
+- Create customers and initiate M-Pesa STK Push requests.
+- Normalize Kenyan mobile phone numbers before payment.
+- Check payment status and return ticket or PDF links when payment succeeds.
+- Generate QR-code-enabled ticket pages and downloadable PDFs.
+
+### M-Pesa Payment Functions
+
+- Obtain and cache the M-Pesa access token.
+- Build STK Push requests using the configured Daraja credentials.
+- Record pending, paid, and failed payment records.
+- Process Safaricom callbacks and create a ticket after successful payment.
+- Prevent duplicate callback processing.
+
+### Attendance and Statistics
+
+- List registered attendees and event schedules.
+- Record attendance for a schedule.
+- Display schedule attendees.
+- Generate event tags for tickets.
+- Display ticket sales grouped by date, total tickets sold, and remaining capacity.
+- Prevent a ticket from being scanned more than once.
+
+### Authentication
+
+- Log in and log out administrators.
+- Require authentication for event, attendance, and statistics management routes.
+
+## Tests
+
+Run the Laravel/Pest test suite with:
+
+```powershell
+php artisan test
+```
